@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Выдача</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1 th:text="${delivery.id == null} ? 'Новая выдача' : 'Редактирование выдачи'"></h1>
+
+    <form class="form-card" th:action="@{/deliveries}" th:object="${delivery}" method="post">
+        <input type="hidden" th:if="${delivery.id != null}" th:field="*{id}"/>
+
+        <div class="form-group">
+            <label for="book">Книга</label>
+            <select id="book" th:field="*{book}">
+                <option value="">— выберите книгу —</option>
+                <option th:each="b : ${books}"
+                        th:value="${b.id}"
+                        th:text="${b.title + ' — ' + b.author?.fullName}"></option>
+            </select>
+            <div class="error" th:if="${#fields.hasErrors('book')}" th:errors="*{book}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="reader">Читатель</label>
+            <select id="reader" th:field="*{reader}">
+                <option value="">— выберите читателя —</option>
+                <option th:each="r : ${readers}"
+                        th:value="${r.id}"
+                        th:text="${r.fullName}"></option>
+            </select>
+            <div class="error" th:if="${#fields.hasErrors('reader')}" th:errors="*{reader}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="dateInput">Дата выдачи</label>
+            <input id="dateInput" type="date" th:field="*{dateInput}"/>
+            <div class="error" th:if="${#fields.hasErrors('dateInput')}" th:errors="*{dateInput}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="dateOutput">Срок возврата</label>
+            <input id="dateOutput" type="date" th:field="*{dateOutput}"/>
+            <div class="error" th:if="${#fields.hasErrors('dateOutput')}" th:errors="*{dateOutput}"></div>
+        </div>
+
+        <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-error">
+            <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a th:href="@{/deliveries}" class="btn btn-secondary">Отмена</a>
+    </form>
+</main>
+</body>
+</html>

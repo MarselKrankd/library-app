@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Читатели</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Читатели</h1>
+
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <div class="toolbar" sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/readers/new}" class="btn btn-primary">+ Новый читатель</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>ФИО</th>
+            <th>Адрес</th>
+            <th>Телефон</th>
+            <th sec:authorize="hasRole('ADMIN')">Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${readers}">
+            <td th:text="${r.id}"></td>
+            <td th:text="${r.fullName}"></td>
+            <td th:text="${r.address}"></td>
+            <td th:text="${r.phone}"></td>
+            <td sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{|/readers/${r.id}/edit|}" class="btn btn-sm btn-secondary">Изменить</a>
+                <form th:action="@{|/readers/${r.id}/delete|}" method="post" style="display:inline">
+                    <button type="submit" class="btn btn-sm btn-danger"
+                            onclick="return confirm('Удалить читателя?')">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(readers)}">
+            <td colspan="5" style="text-align:center; color:#888;">Читателей нет</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

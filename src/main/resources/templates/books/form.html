@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Книга</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1 th:text="${book.id == null} ? 'Новая книга' : 'Редактирование книги'"></h1>
+
+    <form class="form-card" th:action="@{/books}" th:object="${book}" method="post">
+        <input type="hidden" th:if="${book.id != null}" th:field="*{id}"/>
+
+        <div class="form-group">
+            <label for="title">Название</label>
+            <input id="title" type="text" th:field="*{title}"/>
+            <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="author">Автор</label>
+            <select id="author" th:field="*{author}">
+                <option value="">— выберите автора —</option>
+                <option th:each="a : ${authors}"
+                        th:value="${a.id}"
+                        th:text="${a.fullName}"></option>
+            </select>
+            <div class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="year">Год издания</label>
+            <input id="year" type="number" th:field="*{year}"/>
+            <div class="error" th:if="${#fields.hasErrors('year')}" th:errors="*{year}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="genre">Жанр</label>
+            <input id="genre" type="text" th:field="*{genre}"/>
+            <div class="error" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a th:href="@{/books}" class="btn btn-secondary">Отмена</a>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Библиотека — главная</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Информационная подсистема учета выдачи книг в библиотеке</h1>
+    <p>Курсовой проект, вариант 27. Java EE (Spring Boot 3), PostgreSQL, Spring Security.</p>
+
+    <div class="home-grid">
+        <a th:href="@{/authors}" class="home-card">
+            <h3>Авторы</h3>
+            <p>Справочник авторов книг</p>
+        </a>
+        <a th:href="@{/books}" class="home-card">
+            <h3>Книги</h3>
+            <p>Каталог книг библиотеки</p>
+        </a>
+        <a th:href="@{/readers}" class="home-card">
+            <h3>Читатели</h3>
+            <p>Зарегистрированные читатели</p>
+        </a>
+        <a th:href="@{/deliveries}" class="home-card">
+            <h3>Журнал выдачи</h3>
+            <p>Записи о выдаче книг</p>
+        </a>
+    </div>
+</main>
+</body>
+</html>

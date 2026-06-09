@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:fragment="title">Библиотека</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<header th:fragment="header">
+    <nav class="navbar">
+        <a th:href="@{/}" class="brand">Библиотека</a>
+        <div class="nav-links">
+            <a th:href="@{/authors}">Авторы</a>
+            <a th:href="@{/books}">Книги</a>
+            <a th:href="@{/readers}">Читатели</a>
+            <a th:href="@{/deliveries}">Выдача</a>
+        </div>
+        <div class="user-info" sec:authorize="isAuthenticated()">
+            <span>Пользователь: <strong sec:authentication="name"></strong></span>
+            <span sec:authorize="hasRole('ADMIN')" class="role-badge">ADMIN</span>
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit" class="link-btn">Выйти</button>
+            </form>
+        </div>
+    </nav>
+</header>
+</body>
+</html>
